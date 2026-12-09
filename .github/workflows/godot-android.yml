@@ -32,7 +32,8 @@ jobs:
           curl -L -o templates.tpz https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
           mkdir -p ~/.local/share/godot/export_templates/4.7.2.stable
           unzip -q templates.tpz -d ~/.local/share/godot/export_templates/4.7.2.stable
-          ls ~/.local/share/godot/export_templates/4.7.2.stable/templates/
+          mv ~/.local/share/godot/export_templates/4.7.2.stable/templates/* ~/.local/share/godot/export_templates/4.7.2.stable/
+          ls ~/.local/share/godot/export_templates/4.7.2.stable/
 
       - name: Importar projeto
         run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --import

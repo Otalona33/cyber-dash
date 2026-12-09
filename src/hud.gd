@@ -200,6 +200,12 @@ func _build_menu() -> void:
 	garage_btn.pressed.connect(func() -> void: garage_pressed.emit())
 	garage_btn.name = "GarageButton"
 	menu_panel.add_child(garage_btn)
+	var dev := _label("Desenvolvido por Otalona", ui_font, 26, Color(0.6, 0.72, 0.9))
+	dev.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	dev.position = Vector2(-330, 1120)
+	dev.size = Vector2(660, 40)
+	dev.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	menu_panel.add_child(dev)
 
 func _build_hud() -> void:
 	hud_panel = Control.new()

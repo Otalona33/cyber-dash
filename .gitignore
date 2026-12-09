@@ -1,0 +1,13 @@
+# Godot import cache (regenerated on import; never commit).
+.godot/
+# Godot editor metadata / crash logs.
+*.godot.uid
+# Build outputs.
+build/
+*.apk
+*.aab
+# OS / editor files.
+.DS_Store
+Thumbs.db
+# Godot binary (kept outside this directory for validation only).
+godot-bin/

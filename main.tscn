@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyberdashmain"]
+
+[ext_resource type="Script" path="res://src/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://src/track.gd" id="2_track"]
+[ext_resource type="Script" path="res://src/player.gd" id="3_player"]
+[ext_resource type="Script" path="res://src/spawner.gd" id="4_spawner"]
+[ext_resource type="Script" path="res://src/hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://src/music_manager.gd" id="6_music"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+ambient_light_source = 2
+ambient_light_energy = 0.7
+tonemap_mode = 2
+fog_enabled = true
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 10, 0)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 70.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.857167, 0.515038, 0, -0.515038, 0.857167, 0, 6.8, 11.3)
+fov = 66.0
+near = 0.1
+far = 220.0
+
+[node name="Track" type="Node3D" parent="."]
+script = ExtResource("2_track")
+
+[node name="Player" type="Node3D" parent="."]
+script = ExtResource("3_player")
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("4_spawner")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("5_hud")
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("6_music")

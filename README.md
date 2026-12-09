@@ -1,5 +1,7 @@
 # CYBER DASH
 
+**Desenvolvido por Otalona** ([Otalona33](https://github.com/Otalona33)).
+
 Corrida infinita 3D neon para Android, feita em **Godot 4.7.2**.
 
 Desvie de obstáculos, colete moedas, atire nos bloqueios e nos rivais,

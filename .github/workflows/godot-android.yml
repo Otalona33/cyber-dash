@@ -1,0 +1,47 @@
+name: Cyber Dash para Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.gd"
+      - "**.tscn"
+      - "project.godot"
+      - "export_presets.cfg"
+      - "assets/**"
+      - ".github/workflows/godot-android.yml"
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Exportar APK (Godot 4.7.2)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Baixar Godot 4.7.2
+        run: |
+          curl -L -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          ./Godot_v4.7.2-stable_linux.x86_64 --version
+
+      - name: Baixar templates de exportação
+        run: |
+          curl -L -o templates.tpz https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/4.7.2.stable
+          unzip -q templates.tpz -d ~/.local/share/godot/export_templates/4.7.2.stable
+          ls ~/.local/share/godot/export_templates/4.7.2.stable/templates/
+
+      - name: Importar projeto
+        run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --import
+
+      - name: Exportar APK
+        run: ./Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Android" build/cyber-dash.apk
+
+      - name: Publicar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cyber-Dash-debug-APK
+          path: build/cyber-dash.apk
